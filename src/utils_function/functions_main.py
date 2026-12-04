@@ -21,7 +21,14 @@ def title_app() -> ft.Container:
 
 def composition(main_page: ft.Page) -> ft.Container:
 
-    def slider_change(e) -> None:
+    def text_category(title: str) -> ft.Text:
+        return ft.Text(
+            value=title,
+            weight=ft.FontWeight.BOLD,
+            color="white",
+        )
+
+    def slider_change(e: ft.Event) -> None:
         result_percent.value = round(e.control.value)
 
     slider_flavor_percent = ft.Slider(
@@ -29,36 +36,17 @@ def composition(main_page: ft.Page) -> ft.Container:
     )
 
     # Element Percent flavor
-    title_percent = ft.Text(
-        value="Select Percent Flavor",
-        weight=ft.FontWeight.BOLD,
-        color="white",
-    )
-
-    title_total = ft.Text(
-        value="Select Total Qauntity",
-        weight=ft.FontWeight.BOLD,
-        color="white",
-    )
-
-    title_base = ft.Text(
-        value="Select Total Base",
-        weight=ft.FontWeight.BOLD,
-        color="white",
-    )
-
-    title_flavor = ft.Text(
-        value="Select Total Flavor",
-        weight=ft.FontWeight.BOLD,
-        color="white",
-    )
+    title_percent: ft.Text = text_category("Select Percent Flavor")
+    title_total: ft.Text = text_category("Select Total Qauntity")
+    title_base: ft.Text = text_category("Select Total Base")
+    title_flavor: ft.Text = text_category("Select Total Flavor")
 
     result_percent = ft.Text(value="0", color="white")
     result_total = ft.Text(value="0", color="white")
     result_base = ft.Text(value="0", color="white")
     result_flavor = ft.Text(value="0", color="white")
 
-    def function_quantity(e) -> None:
+    def function_quantity(e: ft.Event) -> None:
         text_field_base.disabled = True
         text_field_flavor.disabled = True
         result_total.value = e.control.value
@@ -117,7 +105,7 @@ def composition(main_page: ft.Page) -> ft.Container:
         input_filter=ft.NumbersOnlyInputFilter(),
     )
 
-    def reset_all(e):
+    def reset_all(e: ft.Event) -> None:
         text_field_base.disabled = False
         text_field_flavor.disabled = False
         main_page.update()
@@ -137,8 +125,8 @@ def composition(main_page: ft.Page) -> ft.Container:
     return ft.Container(
         content=ft.Column(
             controls=[
-                slider_flavor_percent,
                 title_percent,
+                slider_flavor_percent,
                 result_percent,
                 title_total,
                 text_field_quantity,
