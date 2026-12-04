@@ -28,6 +28,26 @@ def composition(main_page: ft.Page) -> ft.Container:
             color="white",
         )
 
+    def textfield_category(label: str) -> ft.TextField:
+        return ft.TextField(
+            width=175,
+            label=label,
+            color="#FFFFFF",
+            bgcolor="#8E4983",
+            border_radius=10,
+            border=ft.OutlineInputBorder(
+                border_radius=15,
+                side=ft.BorderSide(width=2, color=ft.Colors.BLACK),
+            ),
+            border_color="#FFFFFF",
+            cursor_color="#FFFFFF",
+            label_style=ft.TextStyle(color="#FFFFFF"),
+            disabled=False,
+            keyboard_type=ft.KeyboardType.NUMBER,
+            input_filter=ft.NumbersOnlyInputFilter(),
+            on_submit=function_quantity,
+        )
+
     def slider_change(e: ft.Event) -> None:
         result_percent.value = round(e.control.value)
 
@@ -50,60 +70,11 @@ def composition(main_page: ft.Page) -> ft.Container:
         text_field_base.disabled = True
         text_field_flavor.disabled = True
         result_total.value = e.control.value
-        print(type(result_percent))
-        print(type(e.control.value))
-        # result_base.value =
-        # result_flavor.value =
         main_page.update()
 
-    text_field_quantity = ft.TextField(
-        width=175,
-        label="Qty total",
-        color="#FFFFFF",
-        bgcolor="#8E4983",
-        border_radius=10,
-        border=ft.OutlineInputBorder(
-            border_radius=15,
-            side=ft.BorderSide(width=2, color=ft.Colors.BLACK),
-        ),
-        border_color="#FFFFFF",
-        cursor_color="#FFFFFF",
-        label_style=ft.TextStyle(color="#FFFFFF"),
-        disabled=False,
-        keyboard_type=ft.KeyboardType.NUMBER,
-        input_filter=ft.NumbersOnlyInputFilter(),
-        on_submit=function_quantity,
-    )
-
-    text_field_base = ft.TextField(
-        width=175,
-        label="Qty base",
-        color="#FFFFFF",
-        bgcolor="#8E4983",
-        border_radius=10,
-        border_width=2,
-        border_color="#FFFFFF",
-        cursor_color="#FFFFFF",
-        label_style=ft.TextStyle(color="#FFFFFF"),
-        disabled=False,
-        keyboard_type=ft.KeyboardType.NUMBER,
-        input_filter=ft.NumbersOnlyInputFilter(),
-    )
-
-    text_field_flavor = ft.TextField(
-        width=175,
-        label="Qty flavor",
-        color="#FFFFFF",
-        bgcolor="#8E4983",
-        border_radius=10,
-        border_width=2,
-        border_color="#FFFFFF",
-        cursor_color="#FFFFFF",
-        label_style=ft.TextStyle(color="#FFFFFF"),
-        disabled=False,
-        keyboard_type=ft.KeyboardType.NUMBER,
-        input_filter=ft.NumbersOnlyInputFilter(),
-    )
+    text_field_quantity: ft.TextField = textfield_category("Qty total")
+    text_field_base: ft.TextField = textfield_category("Qty base")
+    text_field_flavor: ft.TextField = textfield_category("Qty flavor")
 
     def reset_all(e: ft.Event) -> None:
         text_field_base.disabled = False
