@@ -83,16 +83,29 @@ def composition(main_page: ft.Page) -> ft.Container:
         text_field_flavor.disabled = False
         main_page.update()
 
+    button_valid = ft.Button(
+        content="Valid",
+        color="#FFFFFF",
+        bgcolor="#388E35",
+        icon=ft.Icons.CHECK_CIRCLE_OUTLINE,
+        style=ft.ButtonStyle(
+            shape=ft.RoundedRectangleBorder(radius=15),
+            icon_size=30,
+            padding=15,
+            side=ft.BorderSide(color="#FFFFFF"),
+        ),
+    )
     button_reset = ft.Button(
         content="Reset All",
-        icon=ft.Icons.LOCK_RESET,
-        color="#000000",
-        bgcolor=ft.Colors.BLUE,
+        icon=ft.Icons.AUTORENEW,
+        color="#FFFFFF",
+        bgcolor="#E21212",
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=15),
             padding=15,
             icon_size=30,
             text_style=ft.TextStyle(weight=ft.FontWeight.BOLD),
+            side=ft.BorderSide(color="#FFFFFF"),
         ),
         on_click=reset_all,
     )
@@ -112,7 +125,13 @@ def composition(main_page: ft.Page) -> ft.Container:
                 title_flavor,
                 text_field_flavor,
                 result_flavor,
-                button_reset,
+                ft.Row(
+                    controls=[
+                        button_valid,
+                        button_reset,
+                    ],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         )
