@@ -51,44 +51,48 @@ def composition(main_page: ft.Page) -> ft.Container:
     def slider_change(e: ft.Event) -> None:
         result_percent.value = round(e.control.value)
 
-    slider_flavor_percent = ft.Slider(
-        width=250, min=5, max=20, divisions=15, label="{value}", on_change=slider_change
-    )
-
-    # Element Percent flavor
-    title_percent: ft.Text = text_category("Select Percent Flavor")
-    title_total: ft.Text = text_category("Select Total Qauntity")
-    title_base: ft.Text = text_category("Select Total Base")
-    title_flavor: ft.Text = text_category("Select Total Flavor")
-
-    result_percent = ft.Text(value="0", color="white")
-    result_total = ft.Text(value="0", color="white")
-    result_base = ft.Text(value="0", color="white")
-    result_flavor = ft.Text(value="0", color="white")
-
     def function_quantity(e: ft.Event) -> None:
         text_field_base.disabled = True
         text_field_flavor.disabled = True
         result_total.value = e.control.value
         main_page.update()
 
+    slider_flavor_percent = ft.Slider(
+        width=250, min=5, max=20, divisions=15, label="{value}", on_change=slider_change
+    )
+    # Title elements
+    title_percent: ft.Text = text_category("Select Percent Flavor")
+    title_total: ft.Text = text_category("Select Total Qauntity")
+    title_base: ft.Text = text_category("Select Total Base")
+    title_flavor: ft.Text = text_category("Select Total Flavor")
+
+    # Result elements
+    result_percent = ft.Text(value="0", color="white")
+    result_total = ft.Text(value="0", color="white")
+    result_base = ft.Text(value="0", color="white")
+    result_flavor = ft.Text(value="0", color="white")
+
+    # Textfield elements
     text_field_quantity: ft.TextField = textfield_category("Qty total")
     text_field_base: ft.TextField = textfield_category("Qty base")
     text_field_flavor: ft.TextField = textfield_category("Qty flavor")
 
     def reset_all(e: ft.Event) -> None:
+        text_field_quantity.disabled = False
         text_field_base.disabled = False
         text_field_flavor.disabled = False
         main_page.update()
 
     button_reset = ft.Button(
         content="Reset All",
-        icon=ft.Icons.CHECK,
-        color=ft.Colors.WHITE,
+        icon=ft.Icons.LOCK_RESET,
+        color="#000000",
         bgcolor=ft.Colors.BLUE,
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=15),
-            padding=20,
+            padding=15,
+            icon_size=30,
+            text_style=ft.TextStyle(weight=ft.FontWeight.BOLD),
         ),
         on_click=reset_all,
     )
