@@ -28,7 +28,9 @@ def composition(main_page: ft.Page) -> ft.Container:
             color="white",
         )
 
-    def textfield_category(label: str) -> ft.TextField:
+    def textfield_category(
+        label: str, function_textfield: ft.ControlEventHandler | None = None
+    ) -> ft.TextField:
         return ft.TextField(
             width=175,
             label=label,
@@ -45,20 +47,30 @@ def composition(main_page: ft.Page) -> ft.Container:
             disabled=False,
             keyboard_type=ft.KeyboardType.NUMBER,
             input_filter=ft.NumbersOnlyInputFilter(),
-            on_submit=function_quantity,
         )
 
-    def slider_change(e: ft.Event) -> None:
-        result_percent.value = round(e.control.value)
+    def result(label: str, resultat: int = 0) -> ft.Row:
+        return ft.Row(
+            controls=[
+                ft.Text(value=label, color="#FFFFFF"),
+                ft.Text(value=str(resultat), color="#FFFFFF"),
+            ],
+            alignment=ft.MainAxisAlignment.CENTER,
+        )
 
-    def function_quantity(e: ft.Event) -> None:
-        text_field_base.disabled = True
-        text_field_flavor.disabled = True
-        result_total.value = e.control.value
-        main_page.update()
+    r1 = result("Quantity")
+    # def slider_change(e: ft.Event) -> None:
+    #     result_percent.value = round(e.control.value)
 
+    # Begin composition
     slider_flavor_percent = ft.Slider(
-        width=250, min=5, max=20, divisions=15, label="{value}", on_change=slider_change
+        width=250,
+        min=5,
+        max=20,
+        round=0,
+        divisions=15,
+        label="{value}",
+        # on_change=slider_change,
     )
     # Title elements
     title_percent: ft.Text = text_category("Select Percent Flavor")
@@ -66,16 +78,16 @@ def composition(main_page: ft.Page) -> ft.Container:
     title_base: ft.Text = text_category("Select Total Base")
     title_flavor: ft.Text = text_category("Select Total Flavor")
 
-    # Result elements
-    result_percent = ft.Text(value="0", color="white")
-    result_total = ft.Text(value="0", color="white")
-    result_base = ft.Text(value="0", color="white")
-    result_flavor = ft.Text(value="0", color="white")
-
     # Textfield elements
     text_field_quantity: ft.TextField = textfield_category("Qty total")
     text_field_base: ft.TextField = textfield_category("Qty base")
     text_field_flavor: ft.TextField = textfield_category("Qty flavor")
+
+    # Result elements
+    # result_percent = ft.Text(value="0", color="white")
+    # result_total = ft.Text(value="0", color="white")
+    # result_base = ft.Text(value="0", color="white")
+    # result_flavor = ft.Text(value="0", color="white")
 
     def reset_all(e: ft.Event) -> None:
         text_field_quantity.disabled = False
@@ -83,19 +95,35 @@ def composition(main_page: ft.Page) -> ft.Container:
         text_field_flavor.disabled = False
         main_page.update()
 
-    button_valid = ft.Button(
+    def valid_button(e: ft.Event) -> None:
+        result_quantity = int(text_field_quantity.value or int("0"))
+        result_base = int(text_field_base.value or int("0"))
+        result_flavor = int(text_field_flavor.value or int("0"))
+
+        print(result_quantity)
+        print(type(result_quantity))
+        print(result_base)
+        print(type(result_base))
+        print(result_flavor)
+        print(type(result_flavor))
+
+    button_valid = ft.FilledButton(
+        width=125,
         content="Valid",
         color="#FFFFFF",
         bgcolor="#388E35",
         icon=ft.Icons.CHECK_CIRCLE_OUTLINE,
         style=ft.ButtonStyle(
+            text_style=ft.TextStyle(size=12, weight=ft.FontWeight.BOLD),
             shape=ft.RoundedRectangleBorder(radius=15),
-            icon_size=30,
+            icon_size=20,
             padding=15,
             side=ft.BorderSide(color="#FFFFFF"),
         ),
+        on_click=valid_button,
     )
-    button_reset = ft.Button(
+    button_reset = ft.FilledButton(
+        width=125,
         content="Reset All",
         icon=ft.Icons.AUTORENEW,
         color="#FFFFFF",
@@ -103,8 +131,8 @@ def composition(main_page: ft.Page) -> ft.Container:
         style=ft.ButtonStyle(
             shape=ft.RoundedRectangleBorder(radius=15),
             padding=15,
-            icon_size=30,
-            text_style=ft.TextStyle(weight=ft.FontWeight.BOLD),
+            icon_size=20,
+            text_style=ft.TextStyle(size=12, weight=ft.FontWeight.BOLD),
             side=ft.BorderSide(color="#FFFFFF"),
         ),
         on_click=reset_all,
@@ -115,16 +143,13 @@ def composition(main_page: ft.Page) -> ft.Container:
             controls=[
                 title_percent,
                 slider_flavor_percent,
-                result_percent,
                 title_total,
                 text_field_quantity,
-                result_total,
                 title_base,
                 text_field_base,
-                result_base,
                 title_flavor,
                 text_field_flavor,
-                result_flavor,
+                r1,
                 ft.Row(
                     controls=[
                         button_valid,
