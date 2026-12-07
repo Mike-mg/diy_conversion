@@ -20,13 +20,6 @@ def title_app() -> ft.Container:
 
 def composition(main_page: ft.Page) -> ft.Container:
 
-    def text_category(title: str) -> ft.Text:
-        return ft.Text(
-            value=title,
-            weight=ft.FontWeight.BOLD,
-            color="white",
-        )
-
     def textfield_category(label: str, on_click=None) -> ft.TextField:
         return ft.TextField(
             width=175,
@@ -43,21 +36,6 @@ def composition(main_page: ft.Page) -> ft.Container:
             input_filter=ft.NumbersOnlyInputFilter(),
             on_click=on_click,
         )
-
-    # def slider_change(e: ft.Event) -> None:
-    #     result_percent.value = e.control.value
-    #     main_page.update()
-
-    # def slider_percent_flavor() -> ft.Slider:
-    #     return ft.Slider(
-    #         width=250,
-    #         min=1,
-    #         max=20,
-    #         round=0,
-    #         divisions=20,
-    #         label="{value}%",
-    #         on_change_end=slider_change,
-    #     )
 
     def field_quantity(e: ft.Event) -> None:
 
@@ -95,17 +73,15 @@ def composition(main_page: ft.Page) -> ft.Container:
 
     # Begin composition
 
-    # title_percent: ft.Text = text_category("Select Percent Flavor")
-    # slider_flavor: ft.Slider = slider_percent_flavor()
     result_percent: ft.Text = ft.Text(value="0", color="#FFFFFF")
     text_result_quantity: ft.Text = ft.Text(value="0", color="#FFFFFF")
     text_result_base: ft.Text = ft.Text(value="0", color="#FFFFFF")
     text_result_flavor: ft.Text = ft.Text(value="0", color="#FFFFFF")
 
-    text_field_percent: ft.TextField = textfield_category("Percent flavor")
-    text_field_quantity: ft.TextField = textfield_category("Qty total", field_quantity)
-    text_field_base: ft.TextField = textfield_category("Qty base")
-    text_field_flavor: ft.TextField = textfield_category("Qty flavor")
+    text_field_percent: ft.TextField = textfield_category("Percent")
+    text_field_quantity: ft.TextField = textfield_category("Total", field_quantity)
+    text_field_base: ft.TextField = textfield_category("Base")
+    text_field_flavor: ft.TextField = textfield_category("Flavor")
 
     button_valid = ft.FilledButton(
         width=110,
@@ -141,45 +117,10 @@ def composition(main_page: ft.Page) -> ft.Container:
     return ft.Container(
         content=ft.Column(
             controls=[
-                # title_percent,
-                # slider_flavor,
                 text_field_percent,
                 text_field_quantity,
                 text_field_base,
                 text_field_flavor,
-                ft.Row(
-                    controls=[
-                        ft.Text(
-                            value="Quantity",
-                            color="#FFFFFF",
-                            weight=ft.FontWeight.BOLD,
-                        ),
-                        text_result_quantity,
-                    ],
-                    alignment=ft.MainAxisAlignment.CENTER,
-                ),
-                ft.Row(
-                    controls=[
-                        ft.Text(
-                            value="Base",
-                            color="#FFFFFF",
-                            weight=ft.FontWeight.BOLD,
-                        ),
-                        text_result_base,
-                    ],
-                    alignment=ft.MainAxisAlignment.CENTER,
-                ),
-                ft.Row(
-                    controls=[
-                        ft.Text(
-                            value="Flavor",
-                            color="#FFFFFF",
-                            weight=ft.FontWeight.BOLD,
-                        ),
-                        text_result_flavor,
-                    ],
-                    alignment=ft.MainAxisAlignment.CENTER,
-                ),
                 ft.Row(
                     controls=[
                         button_valid,
