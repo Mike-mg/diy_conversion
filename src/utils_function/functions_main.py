@@ -27,7 +27,7 @@ def composition(main_page: ft.Page) -> ft.Container:
             color="white",
         )
 
-    def textfield_category(label: str) -> ft.TextField:
+    def textfield_category(label: str, on_click=None) -> ft.TextField:
         return ft.TextField(
             width=175,
             label=label,
@@ -41,7 +41,12 @@ def composition(main_page: ft.Page) -> ft.Container:
             label_style=ft.TextStyle(color="#FFFFFF"),
             keyboard_type=ft.KeyboardType.NUMBER,
             input_filter=ft.NumbersOnlyInputFilter(),
+            on_click=on_click,
         )
+
+    def slider_change(e: ft.Event) -> None:
+        result_percent.value = round(e.control.value)
+        main_page.update()
 
     def slider_percent_flavor() -> ft.Slider:
         return ft.Slider(
@@ -50,35 +55,64 @@ def composition(main_page: ft.Page) -> ft.Container:
             max=20,
             round=0,
             divisions=15,
-            label="{value}",
+            label="{value}%",
+            on_change=slider_change,
         )
+
+    def field_quantity(e: ft.Event) -> None:
+
+        text_field_base.disabled = True
+        text_field_flavor.disabled = True
+
+    def reset_all_button(e: ft.Event) -> None:
+        text_field_quantity.value = ""
+        text_field_quantity.disabled = False
+        text_field_base.value = ""
+        text_field_base.disabled = False
+        text_field_flavor.value = ""
+        text_field_flavor.disabled = False
+        text_result_quantity.value = "0"
+        text_result_base.value = "0"
+        text_result_flavor.value = "0"
+
+        main_page.update()
+
+    def valid_button(e: ft.Event) -> None:
+
+        if text_field_base.disabled and text_field_flavor.disabled:
+            result_quantity: int = int(text_field_quantity.value)
+            result_base: int = int(text_field_quantity.value) - int(
+                result_percent.value
+            )
+
+            print(result_quantity)
+            print(result_base)
+            text_result_quantity.value = str(result_quantity)
+            text_result_base.value = str(result_base)
+            text_result_flavor.value = str(
+                result_quantity * int(result_percent.value) / 100
+            )
 
     # Begin composition
 
     title_percent: ft.Text = text_category("Select Percent Flavor")
     slider_flavor: ft.Slider = slider_percent_flavor()
+    result_percent: ft.Text = ft.Text(
+        value="0", color="#FFFFFF", weight=ft.FontWeight.BOLD
+    )
+    text_result_quantity: ft.Text = ft.Text(
+        value="0", color="#FFFFFF", weight=ft.FontWeight.BOLD
+    )
+    text_result_base: ft.Text = ft.Text(
+        value="0", color="#FFFFFF", weight=ft.FontWeight.BOLD
+    )
+    text_result_flavor: ft.Text = ft.Text(
+        value="0", color="#FFFFFF", weight=ft.FontWeight.BOLD
+    )
 
-    # def slider_change(e: ft.Event) -> None:
-    #     result_percent.value = round(e.control.value)
-
-    text_field_quantity: ft.TextField = textfield_category("Qty total")
+    text_field_quantity: ft.TextField = textfield_category("Qty total", field_quantity)
     text_field_base: ft.TextField = textfield_category("Qty base")
     text_field_flavor: ft.TextField = textfield_category("Qty flavor")
-
-    def reset_all_button(e: ft.Event) -> None:
-        text_field_quantity.value = ""
-        text_field_base.value = ""
-        text_field_flavor.value = ""
-        main_page.update()
-
-    def valid_button(e: ft.Event) -> None:
-        result_quantity = int(text_field_quantity.value or int("0"))
-        result_base = int(text_field_base.value or int("0"))
-        result_flavor = int(text_field_flavor.value or int("0"))
-
-        print(result_quantity)
-        print(result_base)
-        print(result_flavor)
 
     button_valid = ft.FilledButton(
         width=110,
@@ -119,6 +153,39 @@ def composition(main_page: ft.Page) -> ft.Container:
                 text_field_quantity,
                 text_field_base,
                 text_field_flavor,
+                ft.Row(
+                    controls=[
+                        ft.Text(
+                            value="Quantity",
+                            color="#FFFFFF",
+                            weight=ft.FontWeight.BOLD,
+                        ),
+                        text_result_quantity,
+                    ],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
+                ft.Row(
+                    controls=[
+                        ft.Text(
+                            value="Base",
+                            color="#FFFFFF",
+                            weight=ft.FontWeight.BOLD,
+                        ),
+                        text_result_base,
+                    ],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
+                ft.Row(
+                    controls=[
+                        ft.Text(
+                            value="Flavor",
+                            color="#FFFFFF",
+                            weight=ft.FontWeight.BOLD,
+                        ),
+                        text_result_flavor,
+                    ],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
                 ft.Row(
                     controls=[
                         button_valid,
