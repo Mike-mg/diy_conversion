@@ -23,7 +23,7 @@ def composition(main_page: ft.Page) -> ft.Container:
     def ft_text(value: str = "0") -> ft.Text:
         return ft.Text(value=value, color="#FFFFFF", weight=ft.FontWeight.BOLD)
 
-    def textfield_category(label: str, value: str = "0", on_click=None) -> ft.TextField:
+    def textfield_category(label: str, value: str = "", on_click=None) -> ft.TextField:
         return ft.TextField(
             width=175,
             label=label,
@@ -61,19 +61,32 @@ def composition(main_page: ft.Page) -> ft.Container:
         text_result_flavor.value = "0"
         main_page.update()
 
-    def valid_button(e: ft.Event) -> None:
-        result_percent = int(text_field_percent.value)
+    def msg_error():
 
-        if result_percent <= 0:
-            main_page.show_dialog(
-                ft.AlertDialog(
-                    modal=True,
-                    title=ft.Text("Check percent flavor ..", color="#D81F1F"),
-                    content=ft.Text("Select percent."),
-                    actions=[ft.TextButton("OK", on_click=fermer)],
-                    actions_alignment=ft.MainAxisAlignment.END,
-                )
+        def close_modal(e):
+            main_page.pop_dialog()
+
+        main_page.show_dialog(
+            ft.AlertDialog(
+                modal=True,
+                title=ft.Text("Check percent flavor ..", color="#D81F1F"),
+                content=ft.Text("Select percent.", color="#D81F1F"),
+                actions=[ft.TextButton("OK", on_click=close_modal)],
+                actions_alignment=ft.MainAxisAlignment.END,
             )
+        )
+
+    def valid_button(e: ft.Event) -> None:
+
+        if not text_field_percent.value or int(text_field_percent.value) <= 0:
+            msg_error()
+
+        percent = int(text_field_percent.value)
+        quantity = int(text_field_quantity.value)
+        flavor = percent * quantity / 100
+        text_field_flavor.value = str(flavor)
+        base = quantity - flavor
+        text_field_base.value = str(base)
 
     # Begin composition
 
@@ -143,44 +156,13 @@ def composition(main_page: ft.Page) -> ft.Container:
                 text_field_quantity,
                 text_field_base,
                 text_field_flavor,
-                ft.Column(
-                    controls=[
-                        ft.Row(
-                            controls=[
-                                ft_text("Percent"),
-                                text_result_percent,
-                            ],
-                            alignment=ft.MainAxisAlignment.CENTER,
-                        ),
-                        ft.Row(
-                            controls=[
-                                ft_text("Quantity"),
-                                text_result_quantity,
-                            ],
-                            alignment=ft.MainAxisAlignment.CENTER,
-                        ),
-                        ft.Row(
-                            controls=[
-                                ft_text("Base"),
-                                text_result_base,
-                            ],
-                            alignment=ft.MainAxisAlignment.CENTER,
-                        ),
-                        ft.Row(
-                            controls=[
-                                ft_text("Flavor"),
-                                text_result_flavor,
-                            ],
-                            alignment=ft.MainAxisAlignment.CENTER,
-                        ),
-                    ],
-                ),
                 ft.Row(
                     controls=[
                         button_valid,
                         button_reset,
                     ],
                     alignment=ft.MainAxisAlignment.CENTER,
+                    margin=ft.Margin.only(top=25)
                 ),
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
