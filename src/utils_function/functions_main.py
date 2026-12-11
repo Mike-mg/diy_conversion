@@ -1,3 +1,5 @@
+import decimal
+
 import flet as ft
 
 
@@ -19,7 +21,7 @@ def title_app() -> ft.Container:
 
 
 def textfield_category(
-    label: str, value: str = "", on_click: None = None
+    label: str, value: str = "0", on_click: None = None
 ) -> ft.TextField:
     return ft.TextField(
         width=175,
@@ -39,69 +41,68 @@ def textfield_category(
     )
 
 
-def text_field(ft_text_field: ft.TextField) -> None:
-    if not ft_text_field.value:
-        ft_text_field.value = "0"
-
-
 def modal_error(main_page: ft.Page) -> None:
-
-    def fermer(e: ft.Event[ft.TextButton]) -> None:
-        main_page.pop_dialog()
 
     def close_modal(e: ft.Event) -> None:
         main_page.pop_dialog()
 
-        main_page.show_dialog(
-            ft.AlertDialog(
-                modal=True,
-                title=ft.Text("Check percent flavor ..", color="#D81F1F"),
-                content=ft.Text("Select percent.", color="#D81F1F"),
-                actions=[ft.TextButton("OK", on_click=close_modal)],
-                actions_alignment=ft.MainAxisAlignment.END,
-            )
+    main_page.show_dialog(
+        ft.AlertDialog(
+            modal=True,
+            title=ft.Text("Check percent flavor ..", color="#D81F1F"),
+            content=ft.Text("Select percent.", color="#D81F1F"),
+            actions=[ft.TextButton("OK", on_click=close_modal)],
+            actions_alignment=ft.MainAxisAlignment.END,
         )
+    )
 
 
 def composition(main_page: ft.Page) -> ft.Container:
 
     def reset_all_button(e: ft.Event) -> None:
-        text_field_quantity.disabled = False
-        text_field_base.disabled = False
-        text_field_flavor.disabled = False
         text_field_percent.disabled = False
-
-        text_field_percent.value = ""
-        text_field_quantity.value = ""
-        text_field_base.value = ""
-        text_field_flavor.value = ""
+        text_field_percent.value = "0"
+        text_field_quantity.disabled = False
+        text_field_quantity.value = "0"
+        text_field_base.disabled = False
+        text_field_base.value = "0"
+        text_field_flavor.disabled = False
+        text_field_flavor.value = "0"
 
         main_page.update()
 
     def valid_button(e: ft.Event) -> None:
-        if not text_field_percent.value or int(text_field_percent.value) <= 0:
+        percent = int(text_field_percent.value)
+        if percent <= 0:
             modal_error(main_page)
 
-        all_ingredients: list[ft.TextField] = [
-            text_field_percent,
-            text_field_quantity,
-            text_field_base,
-            text_field_flavor,
-        ]
-
-        for ingredient in all_ingredients:
-            text_field(ingredient)
-
         if int(text_field_quantity.value) > 0:
-            percent = int(text_field_percent.value)
-            quantity = int(text_field_quantity.value)
-            flavor = percent * quantity / 100
-            base = quantity - flavor
+            text_field_base.disabled = True
+            text_field_flavor.disabled = True
+            text_field_flavor.value = str(
+                decimal.Decimal(text_field_quantity.value)
+                * decimal.Decimal(text_field_percent.value)
+                / 100
+            )
+            text_field_base.value = str(
+                int(text_field_quantity.value) - int(text_field_flavor.value)
+            )
 
-        text_field_base.value = str(round(base))
-        text_field_base.disabled = True
-        text_field_flavor.value = str(round(flavor))
-        text_field_flavor.disabled = True
+        if int(text_field_base.value) > 0:
+            text_field_quantity.disabled = True
+            text_field_flavor.disabled = True
+            text_field_flavor.value = str(
+                decimal.Decimal(text_field_base.value)
+                * decimal.Decimal(text_field_percent.value)
+                / (100 - decimal.Decimal(text_field_percent.value))
+            )
+            text_field_quantity.value = str(
+                decimal.Decimal(text_field_base.value)
+                + decimal.Decimal(text_field_flavor.value)
+            )
+        # if int(text_field_flavor.value) > 0:
+        #     text_field_base.disabled = True
+        #     text_field_quantity.disabled = True
 
     # Begin composition
     text_field_percent: ft.TextField = textfield_category("Percent")
