@@ -18,31 +18,52 @@ def title_app() -> ft.Container:
     )
 
 
-def composition(main_page: ft.Page) -> ft.Container:
+def textfield_category(
+    label: str, value: str = "", on_click: None = None
+) -> ft.TextField:
+    return ft.TextField(
+        width=175,
+        label=label,
+        value=value,
+        color="#FFFFFF",
+        bgcolor="#8E4983",
+        border=ft.OutlineInputBorder(
+            border_radius=15,
+            side=ft.BorderSide(width=2, color=ft.Colors.BLACK),
+        ),
+        cursor_color="#FFFFFF",
+        label_style=ft.TextStyle(color="#FFFFFF"),
+        keyboard_type=ft.KeyboardType.NUMBER,
+        input_filter=ft.NumbersOnlyInputFilter(),
+        on_click=on_click,
+    )
 
-    def ft_text(value: str = "0") -> ft.Text:
-        return ft.Text(value=value, color="#FFFFFF", weight=ft.FontWeight.BOLD)
 
-    def textfield_category(label: str, value: str = "", on_click=None) -> ft.TextField:
-        return ft.TextField(
-            width=175,
-            label=label,
-            value=value,
-            color="#FFFFFF",
-            bgcolor="#8E4983",
-            border=ft.OutlineInputBorder(
-                border_radius=15,
-                side=ft.BorderSide(width=2, color=ft.Colors.BLACK),
-            ),
-            cursor_color="#FFFFFF",
-            label_style=ft.TextStyle(color="#FFFFFF"),
-            keyboard_type=ft.KeyboardType.NUMBER,
-            input_filter=ft.NumbersOnlyInputFilter(),
-            on_change=on_click,
+def text_field(ft_text_field: ft.TextField) -> None:
+    if not ft_text_field.value:
+        ft_text_field.value = "0"
+
+
+def modal_error(main_page: ft.Page) -> None:
+
+    def fermer(e: ft.Event[ft.TextButton]) -> None:
+        main_page.pop_dialog()
+
+    def close_modal(e: ft.Event) -> None:
+        main_page.pop_dialog()
+
+        main_page.show_dialog(
+            ft.AlertDialog(
+                modal=True,
+                title=ft.Text("Check percent flavor ..", color="#D81F1F"),
+                content=ft.Text("Select percent.", color="#D81F1F"),
+                actions=[ft.TextButton("OK", on_click=close_modal)],
+                actions_alignment=ft.MainAxisAlignment.END,
+            )
         )
 
-    def fermer(e: ft.Event[ft.TextButton]):
-        main_page.pop_dialog()
+
+def composition(main_page: ft.Page) -> ft.Container:
 
     def reset_all_button(e: ft.Event) -> None:
         text_field_quantity.disabled = False
@@ -55,69 +76,38 @@ def composition(main_page: ft.Page) -> ft.Container:
         text_field_base.value = ""
         text_field_flavor.value = ""
 
-        text_result_percent.value = "0"
-        text_result_quantity.value = "0"
-        text_result_base.value = "0"
-        text_result_flavor.value = "0"
         main_page.update()
 
-    def msg_error():
-
-        def close_modal(e):
-            main_page.pop_dialog()
-
-        main_page.show_dialog(
-            ft.AlertDialog(
-                modal=True,
-                title=ft.Text("Check percent flavor ..", color="#D81F1F"),
-                content=ft.Text("Select percent.", color="#D81F1F"),
-                actions=[ft.TextButton("OK", on_click=close_modal)],
-                actions_alignment=ft.MainAxisAlignment.END,
-            )
-        )
-
     def valid_button(e: ft.Event) -> None:
-
         if not text_field_percent.value or int(text_field_percent.value) <= 0:
-            msg_error()
+            modal_error(main_page)
 
-        percent = int(text_field_percent.value)
-        quantity = int(text_field_quantity.value)
-        flavor = percent * quantity / 100
-        text_field_flavor.value = str(flavor)
-        base = quantity - flavor
-        text_field_base.value = str(base)
+        all_ingredients: list[ft.TextField] = [
+            text_field_percent,
+            text_field_quantity,
+            text_field_base,
+            text_field_flavor,
+        ]
+
+        for ingredient in all_ingredients:
+            text_field(ingredient)
+
+        if int(text_field_quantity.value) > 0:
+            percent = int(text_field_percent.value)
+            quantity = int(text_field_quantity.value)
+            flavor = percent * quantity / 100
+            base = quantity - flavor
+
+        text_field_base.value = str(round(base))
+        text_field_base.disabled = True
+        text_field_flavor.value = str(round(flavor))
+        text_field_flavor.disabled = True
 
     # Begin composition
-
-    text_result_percent: ft.Text = ft_text()
-    text_result_quantity: ft.Text = ft_text()
-    text_result_base: ft.Text = ft_text()
-    text_result_flavor: ft.Text = ft_text()
-
-    def field_percent(e: ft.Event) -> None:
-        result_percent: int = int(e.control.value)
-        print(result_percent)
-        print(type(result_percent))
-        text_result_percent.value = str(result_percent)
-
     text_field_percent: ft.TextField = textfield_category("Percent")
-
-    def field_quantity(e: ft.Event) -> None:
-        pass
-
     text_field_quantity: ft.TextField = textfield_category("Total")
-
-    def field_base(e: ft.Event) -> None:
-        pass
-
     text_field_base: ft.TextField = textfield_category("Base")
-
-    def field_flavor(e: ft.Event) -> None:
-        pass
-
     text_field_flavor: ft.TextField = textfield_category("Flavor")
-
     button_valid = ft.FilledButton(
         width=110,
         content="Valid",
@@ -162,7 +152,7 @@ def composition(main_page: ft.Page) -> ft.Container:
                         button_reset,
                     ],
                     alignment=ft.MainAxisAlignment.CENTER,
-                    margin=ft.Margin.only(top=25)
+                    margin=ft.Margin.only(top=25),
                 ),
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
