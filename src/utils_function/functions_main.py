@@ -21,7 +21,7 @@ def title_app() -> ft.Container:
 
 
 def textfield_category(
-    label: str, value: str = "0", on_click: None = None
+    label: str, value: str = "", on_click: None = None
 ) -> ft.TextField:
     return ft.TextField(
         width=175,
@@ -72,8 +72,12 @@ def composition(main_page: ft.Page) -> ft.Container:
         main_page.update()
 
     def valid_button(e: ft.Event) -> None:
-        percent = int(text_field_percent.value)
-        if percent <= 0:
+        text_field_percent.value = str(0)
+        text_field_quantity.value = str(0)
+        text_field_base.value = str(0)
+        text_field_flavor.value = str(0)
+
+        if int(text_field_percent.value) <= 0:
             modal_error(main_page)
 
         if int(text_field_quantity.value) > 0:
