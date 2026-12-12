@@ -61,52 +61,34 @@ def composition(main_page: ft.Page) -> ft.Container:
 
     def reset_all_button(e: ft.Event) -> None:
         text_field_percent.disabled = False
-        text_field_percent.value = "0"
+        text_field_percent.value = ""
         text_field_quantity.disabled = False
-        text_field_quantity.value = "0"
+        text_field_quantity.value = ""
         text_field_base.disabled = False
-        text_field_base.value = "0"
+        text_field_base.value = ""
         text_field_flavor.disabled = False
-        text_field_flavor.value = "0"
+        text_field_flavor.value = ""
 
         main_page.update()
 
     def valid_button(e: ft.Event) -> None:
-        text_field_percent.value = str(0)
-        text_field_quantity.value = str(0)
-        text_field_base.value = str(0)
-        text_field_flavor.value = str(0)
 
-        if int(text_field_percent.value) <= 0:
+        if text_field_percent.value:
+            print("str")
+
             modal_error(main_page)
 
-        if int(text_field_quantity.value) > 0:
-            text_field_base.disabled = True
-            text_field_flavor.disabled = True
-            text_field_flavor.value = str(
-                decimal.Decimal(text_field_quantity.value)
-                * decimal.Decimal(text_field_percent.value)
-                / 100
-            )
-            text_field_base.value = str(
-                int(text_field_quantity.value) - int(text_field_flavor.value)
-            )
-
-        if int(text_field_base.value) > 0:
-            text_field_quantity.disabled = True
-            text_field_flavor.disabled = True
-            text_field_flavor.value = str(
-                decimal.Decimal(text_field_base.value)
-                * decimal.Decimal(text_field_percent.value)
-                / (100 - decimal.Decimal(text_field_percent.value))
-            )
-            text_field_quantity.value = str(
-                decimal.Decimal(text_field_base.value)
-                + decimal.Decimal(text_field_flavor.value)
-            )
-        # if int(text_field_flavor.value) > 0:
+        # if int(text_field_quantity.value) > 0:
         #     text_field_base.disabled = True
-        #     text_field_quantity.disabled = True
+        #     text_field_flavor.disabled = True
+        #     text_field_flavor.value = str(
+        #         decimal.Decimal(text_field_quantity.value)
+        #         * decimal.Decimal(text_field_percent.value)
+        #         / 100
+        #     )
+        #     text_field_base.value = str(
+        #         int(text_field_quantity.value) - int(text_field_flavor.value)
+        #     )
 
     # Begin composition
     text_field_percent: ft.TextField = textfield_category("Percent")
