@@ -11,12 +11,12 @@ def title_app() -> ft.Container:
             font_family="EmilysCandy",
             size=30,
             color="white",
-            weight=ft.FontWeight.BOLD,
         ),
-        bgcolor="#5C2E54",
+        bgcolor="#8A467F",
         padding=ft.Padding.only(top=5, bottom=5, left=25, right=25),
-        border_radius=20,
-        margin=ft.Margin.only(bottom=25, top=125),
+        border_radius=10,
+        border=ft.Border.all(2, "#FFFFFF"),
+        margin=ft.Margin.only(bottom=25, top=75),
     )
 
 
@@ -24,13 +24,14 @@ def textfield_category(label: str, value: str, on_click_field=None) -> ft.TextFi
 
     return ft.TextField(
         width=175,
+        margin=ft.Margin.only(bottom=15),
         label=label,
         value=value,
         color="#FFFFFF",
         bgcolor="#8E4983",
         border=ft.OutlineInputBorder(
             border_radius=15,
-            side=ft.BorderSide(width=2, color=ft.Colors.BLACK),
+            side=ft.BorderSide(width=1, color="#FFFFFF"),
         ),
         cursor_color="#FFFFFF",
         label_style=ft.TextStyle(color="#FFFFFF"),
@@ -38,6 +39,15 @@ def textfield_category(label: str, value: str, on_click_field=None) -> ft.TextFi
         input_filter=ft.NumbersOnlyInputFilter(),
         on_click=on_click_field,
     )
+
+
+def on_click_field_percent(e: ft.Event) -> None:
+    field_quantity.value = ""
+    field_base.value = ""
+    field_flavor.value = ""
+    field_quantity.disabled = False
+    field_base.disabled = False
+    field_flavor.disabled = False
 
 
 def on_click_field_quantity(e: ft.Event) -> None:
@@ -55,7 +65,7 @@ def on_click_field_flavor(e: ft.Event) -> None:
     field_base.disabled = True
 
 
-field_percent: ft.TextField = textfield_category("Percent", "")
+field_percent: ft.TextField = textfield_category("Percent", "", on_click_field_percent)
 field_quantity: ft.TextField = textfield_category("Total", "", on_click_field_quantity)
 field_base: ft.TextField = textfield_category("Base", "", on_click_field_base)
 field_flavor: ft.TextField = textfield_category("Flavor", "", on_click_field_flavor)
@@ -87,24 +97,34 @@ def button_valid(
 
     def valid_button(e: ft.Event) -> None:
 
-        # field_percent.value = "0"
-        # field_quantity.value = "0"
-        # field_base.value = "0"
-        # field_flavor.value = "0"
-
-        if not field_percent.value:
+        if not field_percent.value or decimal.Decimal(field_percent.value) > 100:
             modal_error(main_page)
 
+        if field_quantity.value:
+            percent = decimal.Decimal(field_percent.value)
+            quantity = decimal.Decimal(field_quantity.value)
+            flavor = quantity * percent / 100
+            base: decimal.Decimal = quantity - flavor
+            field_base.value = str(base)
+            field_flavor.value = str(flavor)
 
-        # if int(field_quantity.value) > 0:
-        #     field_base.disabled = True
-        #     field_flavor.disabled = True
-        #     field_flavor.value = str(
-        #         decimal.Decimal(field_quantity.value)
-        #         * decimal.Decimal(field_percent.value)
-        #         / 100
-        #     )
-        #     field_base.value = str(int(field_quantity.value) - int(field_flavor.value))
+        elif field_base.value:
+            percent = decimal.Decimal(field_percent.value)
+            base = decimal.Decimal(field_base.value)
+            flavor: decimal.Decimal = base * percent / 100
+            quantity: decimal.Decimal = base + flavor
+            field_quantity.value = str(quantity)
+            field_flavor.value = str(flavor)
+
+        elif field_flavor.value:
+            percent: decimal.Decimal = decimal.Decimal(field_percent.value) / 100
+            flavor = decimal.Decimal(field_flavor.value)
+            quantity = flavor / percent
+            base = quantity - flavor
+            field_quantity.value = str(
+                decimal.Decimal(quantity).quantize(decimal.Decimal("0"))
+            )
+            field_base.value = str(base)
 
     return ft.FilledButton(
         width=110,
@@ -187,7 +207,6 @@ def composition(main_page: ft.Page) -> ft.Container:
                         ),
                     ],
                     alignment=ft.MainAxisAlignment.CENTER,
-                    margin=ft.Margin.only(top=25),
                 ),
             ],
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
