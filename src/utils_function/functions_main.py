@@ -20,9 +20,8 @@ def title_app() -> ft.Container:
     )
 
 
-def textfield_category(
-    label: str, value: str = "", on_click: None = None
-) -> ft.TextField:
+def textfield_category(label: str, value: str, on_click_field=None) -> ft.TextField:
+
     return ft.TextField(
         width=175,
         label=label,
@@ -37,8 +36,29 @@ def textfield_category(
         label_style=ft.TextStyle(color="#FFFFFF"),
         keyboard_type=ft.KeyboardType.NUMBER,
         input_filter=ft.NumbersOnlyInputFilter(),
-        on_click=on_click,
+        on_click=on_click_field,
     )
+
+
+def on_click_field_quantity(e: ft.Event) -> None:
+    field_base.disabled = True
+    field_flavor.disabled = True
+
+
+def on_click_field_base(e: ft.Event) -> None:
+    field_quantity.disabled = True
+    field_flavor.disabled = True
+
+
+def on_click_field_flavor(e: ft.Event) -> None:
+    field_quantity.disabled = True
+    field_base.disabled = True
+
+
+field_percent: ft.TextField = textfield_category("Percent", "")
+field_quantity: ft.TextField = textfield_category("Total", "", on_click_field_quantity)
+field_base: ft.TextField = textfield_category("Base", "", on_click_field_base)
+field_flavor: ft.TextField = textfield_category("Flavor", "", on_click_field_flavor)
 
 
 def modal_error(main_page: ft.Page) -> None:
@@ -57,45 +77,36 @@ def modal_error(main_page: ft.Page) -> None:
     )
 
 
-def composition(main_page: ft.Page) -> ft.Container:
-
-    def reset_all_button(e: ft.Event) -> None:
-        text_field_percent.disabled = False
-        text_field_percent.value = ""
-        text_field_quantity.disabled = False
-        text_field_quantity.value = ""
-        text_field_base.disabled = False
-        text_field_base.value = ""
-        text_field_flavor.disabled = False
-        text_field_flavor.value = ""
-
-        main_page.update()
+def button_valid(
+    main_page: ft.Page,
+    field_percent: ft.TextField,
+    field_quantity: ft.TextField,
+    field_base: ft.TextField,
+    field_flavor: ft.TextField,
+) -> ft.FilledButton:
 
     def valid_button(e: ft.Event) -> None:
 
-        if text_field_percent.value:
-            print("str")
+        # field_percent.value = "0"
+        # field_quantity.value = "0"
+        # field_base.value = "0"
+        # field_flavor.value = "0"
 
+        if not field_percent.value:
             modal_error(main_page)
 
-        # if int(text_field_quantity.value) > 0:
-        #     text_field_base.disabled = True
-        #     text_field_flavor.disabled = True
-        #     text_field_flavor.value = str(
-        #         decimal.Decimal(text_field_quantity.value)
-        #         * decimal.Decimal(text_field_percent.value)
+
+        # if int(field_quantity.value) > 0:
+        #     field_base.disabled = True
+        #     field_flavor.disabled = True
+        #     field_flavor.value = str(
+        #         decimal.Decimal(field_quantity.value)
+        #         * decimal.Decimal(field_percent.value)
         #         / 100
         #     )
-        #     text_field_base.value = str(
-        #         int(text_field_quantity.value) - int(text_field_flavor.value)
-        #     )
+        #     field_base.value = str(int(field_quantity.value) - int(field_flavor.value))
 
-    # Begin composition
-    text_field_percent: ft.TextField = textfield_category("Percent")
-    text_field_quantity: ft.TextField = textfield_category("Total")
-    text_field_base: ft.TextField = textfield_category("Base")
-    text_field_flavor: ft.TextField = textfield_category("Flavor")
-    button_valid = ft.FilledButton(
+    return ft.FilledButton(
         width=110,
         content="Valid",
         color="#FFFFFF",
@@ -110,7 +121,29 @@ def composition(main_page: ft.Page) -> ft.Container:
         ),
         on_click=valid_button,
     )
-    button_reset = ft.FilledButton(
+
+
+def button_reset(
+    main_page: ft.Page,
+    text_field_percent: ft.TextField,
+    text_field_quantity: ft.TextField,
+    text_field_base: ft.TextField,
+    text_field_flavor: ft.TextField,
+) -> ft.FilledButton:
+
+    def reset_all_button(e: ft.Event) -> None:
+        text_field_percent.disabled = False
+        text_field_percent.value = ""
+        text_field_quantity.disabled = False
+        text_field_quantity.value = ""
+        text_field_base.disabled = False
+        text_field_base.value = ""
+        text_field_flavor.disabled = False
+        text_field_flavor.value = ""
+
+        main_page.update()
+
+    return ft.FilledButton(
         width=110,
         content="Reset All",
         icon=ft.Icons.AUTORENEW,
@@ -126,17 +159,32 @@ def composition(main_page: ft.Page) -> ft.Container:
         on_click=reset_all_button,
     )
 
+
+def composition(main_page: ft.Page) -> ft.Container:
+
     return ft.Container(
         content=ft.Column(
             controls=[
-                text_field_percent,
-                text_field_quantity,
-                text_field_base,
-                text_field_flavor,
+                field_percent,
+                field_quantity,
+                field_base,
+                field_flavor,
                 ft.Row(
                     controls=[
-                        button_valid,
-                        button_reset,
+                        button_valid(
+                            main_page,
+                            field_percent,
+                            field_quantity,
+                            field_base,
+                            field_flavor,
+                        ),
+                        button_reset(
+                            main_page,
+                            field_percent,
+                            field_quantity,
+                            field_base,
+                            field_flavor,
+                        ),
                     ],
                     alignment=ft.MainAxisAlignment.CENTER,
                     margin=ft.Margin.only(top=25),
