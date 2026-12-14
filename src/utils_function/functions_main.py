@@ -65,12 +65,6 @@ def on_click_field_flavor(e: ft.Event) -> None:
     field_base.disabled = True
 
 
-field_percent: ft.TextField = textfield_category("Percent", "", on_click_field_percent)
-field_quantity: ft.TextField = textfield_category("Total", "", on_click_field_quantity)
-field_base: ft.TextField = textfield_category("Base", "", on_click_field_base)
-field_flavor: ft.TextField = textfield_category("Flavor", "", on_click_field_flavor)
-
-
 def modal_error(main_page: ft.Page) -> None:
 
     def close_modal(e: ft.Event) -> None:
@@ -79,8 +73,12 @@ def modal_error(main_page: ft.Page) -> None:
     main_page.show_dialog(
         ft.AlertDialog(
             modal=True,
-            title=ft.Text("Check percent flavor ..", color="#D81F1F"),
-            content=ft.Text("Select percent.", color="#D81F1F"),
+            # title=ft.Text("Check percent flavor ..", color="#D81F1F"),
+            content=ft.Text(
+                "Select first percent flavor.",
+                color="#D81F1F",
+                weight=ft.FontWeight.BOLD,
+            ),
             actions=[ft.TextButton("OK", on_click=close_modal)],
             actions_alignment=ft.MainAxisAlignment.END,
         )
@@ -178,6 +176,12 @@ def button_reset(
         ),
         on_click=reset_all_button,
     )
+
+
+field_percent: ft.TextField = textfield_category("Percent", "", on_click_field_percent)
+field_quantity: ft.TextField = textfield_category("Total", "", on_click_field_quantity)
+field_base: ft.TextField = textfield_category("Base", "", on_click_field_base)
+field_flavor: ft.TextField = textfield_category("Flavor", "", on_click_field_flavor)
 
 
 def composition(main_page: ft.Page) -> ft.Container:
