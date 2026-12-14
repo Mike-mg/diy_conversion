@@ -1,9 +1,16 @@
+"""
+Enter in program
+"""
+
 import flet as ft
 
-from utils_function.functions_main import composition, title_app
+from utils_function.functions_main import Composition
 
 
 def main(page: ft.Page) -> None:
+    """
+    Main page of program
+    """
     page.title = "Diy Conversion"
     page.padding = 0
     page.fonts = {
@@ -17,10 +24,25 @@ def main(page: ft.Page) -> None:
         )
     )
 
+    composition_container = Composition(page)
+
     page.add(
         ft.Container(
             content=ft.Column(
-                controls=[title_app(), composition(page)],
+                controls=[
+                    composition_container.title,
+                    composition_container.field_percent,
+                    composition_container.field_quantity,
+                    composition_container.field_base,
+                    composition_container.field_flavor,
+                    ft.Row(
+                        controls=[
+                            composition_container.valid_button,
+                            composition_container.reset_all(),
+                        ],
+                        alignment=ft.MainAxisAlignment.CENTER,
+                    ),
+                ],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
             ),
             align=ft.Alignment.CENTER,
@@ -29,4 +51,4 @@ def main(page: ft.Page) -> None:
 
 
 if __name__ == "__main__":
-    ft.run(main)
+    ft.run(main, assets_dir="assets")
