@@ -33,6 +33,9 @@ product = "Diy Conversion"
 company = "Flet"
 copyright = "Copyright (C) 2023-2026 by Flet"
 
+[tool.pylint.messages_control]
+disable = ["unexpected-keyword-arg","too-many-function-args"]
+
 # src/assets/icon.png is the icon for every platform. Keep it transparent and
 # filling the whole canvas: web, Windows and Linux show it as-is, and Flet
 # shrinks it to the margin iOS, macOS and Android each mask away. This colour
