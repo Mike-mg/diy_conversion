@@ -33,6 +33,11 @@ product = "Diy Conversion"
 company = "Flet"
 copyright = "Copyright (C) 2023-2026 by Flet"
 
+[tool.flet.splash]
+color = "#ffffff"
+dark_color = "#121212"
+#android = false
+
 [tool.pylint.messages_control]
 disable = ["unexpected-keyword-arg","too-many-function-args"]
 
