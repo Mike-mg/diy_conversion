@@ -130,6 +130,7 @@ class Composition:
                 base: Dec = quantity - flavor
                 self.field_base.value = str(base)
                 self.field_flavor.value = str(flavor)
+                self.field_quantity.disabled = True
                 e.control.bgcolor = "#443B43"
                 e.control.disabled = True
 
@@ -140,6 +141,7 @@ class Composition:
                 quantity: Dec = base + flavor
                 self.field_quantity.value = str(quantity)
                 self.field_flavor.value = str(flavor)
+                self.field_base.disabled = True
                 e.control.bgcolor = "#443B43"
                 e.control.disabled = True
 
@@ -150,6 +152,7 @@ class Composition:
                 base = quantity - flavor
                 self.field_quantity.value = str(quantity.quantize(Dec("0")))
                 self.field_base.value = str(base.quantize(Dec("0")))
+                self.field_flavor.disabled = True
                 e.control.bgcolor = "#443B43"
                 e.control.disabled = True
 
