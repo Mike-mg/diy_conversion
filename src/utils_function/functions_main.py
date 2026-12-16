@@ -182,7 +182,9 @@ class Composition:
             ]:
                 text_field.disabled = True
                 text_field.value = ""
+
             self.field_percent.value = ""
+            self.field_percent.disabled = False
             self.valid_button.bgcolor = "#2E8817"
             self.valid_button.disabled = False
 
