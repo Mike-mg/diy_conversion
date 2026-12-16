@@ -131,8 +131,6 @@ class Composition:
                 self.field_base.value = str(base)
                 self.field_flavor.value = str(flavor)
                 self.field_quantity.disabled = True
-                e.control.bgcolor = "#443B43"
-                e.control.disabled = True
 
             elif self.field_base.value:
                 percent = Dec(self.field_percent.value)
@@ -142,8 +140,6 @@ class Composition:
                 self.field_quantity.value = str(quantity)
                 self.field_flavor.value = str(flavor)
                 self.field_base.disabled = True
-                e.control.bgcolor = "#443B43"
-                e.control.disabled = True
 
             elif self.field_flavor.value:
                 percent: Dec = Dec(self.field_percent.value) / 100
@@ -153,8 +149,10 @@ class Composition:
                 self.field_quantity.value = str(quantity.quantize(Dec("0")))
                 self.field_base.value = str(base.quantize(Dec("0")))
                 self.field_flavor.disabled = True
-                e.control.bgcolor = "#443B43"
-                e.control.disabled = True
+
+            e.control.bgcolor = "#443B43"
+            e.control.disabled = True
+            self.field_percent.disabled = True
 
         return ft.FilledButton(
             width=110,
