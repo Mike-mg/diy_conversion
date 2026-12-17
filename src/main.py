@@ -4,7 +4,7 @@ Enter in program
 
 import flet as ft
 
-from src.utils_function.functions_main import Composition
+from utils_function.functions_main import Composition
 
 
 def main(page: ft.Page) -> None:
